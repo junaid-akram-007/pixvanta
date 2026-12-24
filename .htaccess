@@ -1,0 +1,28 @@
+# ChromaShift Studio + Headless WordPress routing
+Options -MultiViews
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Let WordPress handle /cms/ itself, including virtual REST API routes such as /cms/wp-json/.
+  RewriteRule ^cms/ - [L]
+
+  # Public blog articles are rendered on the server for reliable SEO metadata.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^blog/([A-Za-z0-9%._~-]+)/?$ blog-post.php?slug=$1 [L,QSA,NC]
+
+  # Preserve real files and directories (including /cms/ WordPress).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Existing ChromaShift single-page application and converter routes.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
