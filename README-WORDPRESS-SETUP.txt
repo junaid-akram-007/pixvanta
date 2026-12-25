@@ -1,14 +1,14 @@
-CHROMASHIFT STUDIO — HEADLESS WORDPRESS PACKAGE
+PIXVANTA — HEADLESS WORDPRESS PACKAGE
 ================================================
 
 WHAT THIS PACKAGE DOES
 ----------------------
-- Preserves the existing ChromaShift Studio main application and its converter route folders.
+- Preserves the existing Pixvanta main application and its converter route folders.
 - Connects the existing /blog/ frontend to published WordPress posts using the public REST API.
 - Uses WordPress in /cms/ as the private content management dashboard.
 - Adds server-rendered article pages at /blog/article-slug/ for per-article title, description, canonical URL, Open Graph tags and Article JSON-LD.
 - Removes the previous browser-local blog owner/password system and optional Firebase blog sync from the frontend.
-- Includes the optional ChromaShift Headless Bridge WordPress plugin for per-post converter CTA and reading-time fields.
+- Includes the optional Pixvanta Headless Bridge WordPress plugin for per-post converter CTA and reading-time fields.
 
 BEFORE UPLOADING
 ----------------
@@ -25,21 +25,21 @@ INSTALL WORDPRESS
 4. In WordPress Settings > Permalinks, select Post name and save.
 5. Confirm the public API works by opening: https://YOUR-DOMAIN.com/cms/wp-json/wp/v2/posts
    It should return JSON (an empty list is possible before you publish a post).
-6. Upload and activate chromashift-headless-bridge.zip from Plugins > Add New Plugin > Upload Plugin.
+6. Upload and activate pixvanta-headless-bridge.zip from Plugins > Add New Plugin > Upload Plugin.
 7. Create categories, publish a test post, set a Featured Image, and confirm it appears at https://YOUR-DOMAIN.com/blog/.
 
 CONFIGURE THE DOMAIN
 --------------------
-1. Edit chromashift-wp-config.php and replace https://YOUR-DOMAIN.com with your real canonical domain (include https:// and your preferred www/non-www form).
-2. If WordPress is not installed in /cms/, edit chromashift-wp-config.js and update apiBase and dashboardUrl. Update the WordPress bootstrap path in blog-post.php too if its folder changes.
-3. If you use a different public blog path, update blogBasePath in chromashift-wp-config.js and the article rewrite in .htaccess.
+1. Edit pixvanta-wp-config.php and replace https://YOUR-DOMAIN.com with your real canonical domain (include https:// and your preferred www/non-www form).
+2. If WordPress is not installed in /cms/, edit pixvanta-wp-config.js and update apiBase and dashboardUrl. Update the WordPress bootstrap path in blog-post.php too if its folder changes.
+3. If you use a different public blog path, update blogBasePath in pixvanta-wp-config.js and the article rewrite in .htaccess.
 
 HOW TO PUBLISH
 --------------
 1. Visit https://YOUR-DOMAIN.com/cms/wp-admin/ and sign into WordPress.
 2. Choose Posts > Add New.
 3. Enter the title, content, excerpt, category, and Featured Image.
-4. In ChromaShift Article Settings, optionally choose the converter CTA and reading-time label.
+4. In Pixvanta Article Settings, optionally choose the converter CTA and reading-time label.
 5. Publish. The article appears on /blog/ and its public article URL is /blog/{post-slug}/.
 6. To edit or delete, use WordPress Posts. The frontend does not provide a separate admin login.
 
@@ -86,8 +86,8 @@ PACKAGE CONTENTS
 ----------------
 - index.html and the original converter route folders
 - .htaccess with the blog article route
-- chromashift-wp-config.js (frontend REST API path settings)
-- chromashift-wp-config.php (canonical domain setting)
+- pixvanta-wp-config.js (frontend REST API path settings)
+- pixvanta-wp-config.php (canonical domain setting)
 - blog-post.php (server-rendered article template)
-- chromashift-headless-bridge.zip (optional WordPress plugin)
+- pixvanta-headless-bridge.zip (optional WordPress plugin)
 - README-WORDPRESS-SETUP.txt (this guide)

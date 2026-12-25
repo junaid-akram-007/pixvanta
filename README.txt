@@ -1,4 +1,4 @@
-ChromaShift Studio — page navigation fix package
+Pixvanta — page navigation fix package
 
 Upload the entire extracted package into your hosting public_html folder.
 
